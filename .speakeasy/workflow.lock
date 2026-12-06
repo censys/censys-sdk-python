@@ -1,20 +1,20 @@
-speakeasyVersion: 1.810.0
+speakeasyVersion: 1.813.4
 sources:
     converge-source:
         sourceNamespace: converge-source
-        sourceRevisionDigest: sha256:e1432b959a0b9173a4502787ac3542af35a8f591fec451f1fc1b0245d8de5bea
-        sourceBlobDigest: sha256:84ebc1f95b39d12a7b595fd7bfe9b7f7f608f819074e9ecce5778f27f783e103
+        sourceRevisionDigest: sha256:d9318eb07b45edabc876bbbcfcf8c7bb7dcd4dbc0d5f3e5c32ec6d704a6e5c48
+        sourceBlobDigest: sha256:9ca0462d4667615f11de7ed3efc8c0d4c32b854126686d917468896efdf8dbb4
         tags:
             - latest
-            - 1.0.165
+            - 1.0.167
 targets:
     censys-sdk-python:
         source: converge-source
         sourceNamespace: converge-source
-        sourceRevisionDigest: sha256:e1432b959a0b9173a4502787ac3542af35a8f591fec451f1fc1b0245d8de5bea
-        sourceBlobDigest: sha256:84ebc1f95b39d12a7b595fd7bfe9b7f7f608f819074e9ecce5778f27f783e103
+        sourceRevisionDigest: sha256:d9318eb07b45edabc876bbbcfcf8c7bb7dcd4dbc0d5f3e5c32ec6d704a6e5c48
+        sourceBlobDigest: sha256:9ca0462d4667615f11de7ed3efc8c0d4c32b854126686d917468896efdf8dbb4
         codeSamplesNamespace: converge-source-python-code-samples
-        codeSamplesRevisionDigest: sha256:1c33bf40fc271610b53584f8f198ed53013edb1f3ab1609cfa308e83bf79d93e
+        codeSamplesRevisionDigest: sha256:ff9e007b2359a39c0888eda8c9a1cdc9fbff593dff7440113e51e5041ac6b5dd
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest
