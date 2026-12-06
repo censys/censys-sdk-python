@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .tls_chain import TLSChain, TLSChainTypedDict
+from .tls_groupprobe import TLSGroupProbe, TLSGroupProbeTypedDict
 from .tls_versiondata import TLSVersionData, TLSVersionDataTypedDict
 from censys_platform import models, utils
 from censys_platform.types import (
@@ -38,8 +39,12 @@ class VersionSelected(str, Enum, metaclass=utils.OpenEnumMeta):
 class TLSTypedDict(TypedDict):
     cipher_selected: NotRequired[str]
     r"""Cipher suite chosen for the exchange."""
+    ecc_groups: NotRequired[Nullable[List[str]]]
+    r"""Classical elliptic curve key exchange groups the server accepted at its highest TLS version, e.g. secp384r1. A lower bound: curves are probed in sets and only the curve the server chose is recorded."""
     fingerprint_sha256: NotRequired[str]
     r"""The SHA-256 digest of the entire raw certificate. Its unique identifier, which Censys uses to index certificates records."""
+    group_probes: NotRequired[Nullable[List[TLSGroupProbeTypedDict]]]
+    r"""Key exchange probes run against the server, or credited from the scan's own handshake: the groups offered on one connection, in order (\"rsa\" for the RSA key exchange probe), the group the server chose, and the result."""
     ja3s: NotRequired[str]
     r"""The JA3S fingerprint for this service."""
     ja4s: NotRequired[str]
@@ -58,8 +63,14 @@ class TLS(BaseModel):
     cipher_selected: Optional[str] = None
     r"""Cipher suite chosen for the exchange."""
 
+    ecc_groups: OptionalNullable[List[str]] = UNSET
+    r"""Classical elliptic curve key exchange groups the server accepted at its highest TLS version, e.g. secp384r1. A lower bound: curves are probed in sets and only the curve the server chose is recorded."""
+
     fingerprint_sha256: Optional[str] = None
     r"""The SHA-256 digest of the entire raw certificate. Its unique identifier, which Censys uses to index certificates records."""
+
+    group_probes: OptionalNullable[List[TLSGroupProbe]] = UNSET
+    r"""Key exchange probes run against the server, or credited from the scan's own handshake: the groups offered on one connection, in order (\"rsa\" for the RSA key exchange probe), the group the server chose, and the result."""
 
     ja3s: Optional[str] = None
     r"""The JA3S fingerprint for this service."""
@@ -97,7 +108,9 @@ class TLS(BaseModel):
         optional_fields = set(
             [
                 "cipher_selected",
+                "ecc_groups",
                 "fingerprint_sha256",
+                "group_probes",
                 "ja3s",
                 "ja4s",
                 "key_exchange_group",
@@ -107,7 +120,9 @@ class TLS(BaseModel):
                 "versions",
             ]
         )
-        nullable_fields = set(["pqc_groups", "presented_chain", "versions"])
+        nullable_fields = set(
+            ["ecc_groups", "group_probes", "pqc_groups", "presented_chain", "versions"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

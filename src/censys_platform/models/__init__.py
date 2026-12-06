@@ -1517,6 +1517,7 @@ if TYPE_CHECKING:
     from .tibia import Tibia, TibiaTypedDict
     from .tls import TLS, TLSTypedDict, VersionSelected
     from .tls_chain import TLSChain, TLSChainTypedDict
+    from .tls_groupprobe import Result, TLSGroupProbe, TLSGroupProbeTypedDict
     from .tls_versiondata import TLSVersionData, TLSVersionDataTypedDict, Version
     from .torservicedescriptor import (
         TorServiceDescriptor,
@@ -3421,6 +3422,7 @@ __all__ = [
     "ResponseEnvelopeWebpropertyTimeline",
     "ResponseEnvelopeWebpropertyTimelineTypedDict",
     "ResponseValidationError",
+    "Result",
     "ReverseDNSResolved",
     "ReverseDNSResolvedTypedDict",
     "Rifatron",
@@ -3668,6 +3670,8 @@ __all__ = [
     "TLS",
     "TLSChain",
     "TLSChainTypedDict",
+    "TLSGroupProbe",
+    "TLSGroupProbeTypedDict",
     "TLSTypedDict",
     "TLSVersionData",
     "TLSVersionDataTypedDict",
@@ -5825,6 +5829,9 @@ _dynamic_imports: dict[str, str] = {
     "VersionSelected": ".tls",
     "TLSChain": ".tls_chain",
     "TLSChainTypedDict": ".tls_chain",
+    "Result": ".tls_groupprobe",
+    "TLSGroupProbe": ".tls_groupprobe",
+    "TLSGroupProbeTypedDict": ".tls_groupprobe",
     "TLSVersionData": ".tls_versiondata",
     "TLSVersionDataTypedDict": ".tls_versiondata",
     "Version": ".tls_versiondata",
