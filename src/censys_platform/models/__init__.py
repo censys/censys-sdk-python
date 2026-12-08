@@ -608,6 +608,8 @@ if TYPE_CHECKING:
     from .iec608705104_apci import Iec608705104Apci, Iec608705104ApciTypedDict
     from .iec608705104_asdu import Iec608705104Asdu, Iec608705104AsduTypedDict
     from .ike import Ike, IkeTypedDict
+    from .ike_groupprobe import IkeGroupProbe, IkeGroupProbeTypedDict, Kind, Result
+    from .ike_selection import IkeSelection, IkeSelectionTypedDict
     from .ike_v1 import IkeV1, IkeV1TypedDict
     from .ike_v2 import IkeV2, IkeV2TypedDict
     from .imagecapabilities import ImageCapabilities, ImageCapabilitiesTypedDict
@@ -1517,7 +1519,11 @@ if TYPE_CHECKING:
     from .tibia import Tibia, TibiaTypedDict
     from .tls import TLS, TLSTypedDict, VersionSelected
     from .tls_chain import TLSChain, TLSChainTypedDict
-    from .tls_groupprobe import Result, TLSGroupProbe, TLSGroupProbeTypedDict
+    from .tls_groupprobe import (
+        TLSGroupProbe,
+        TLSGroupProbeResult,
+        TLSGroupProbeTypedDict,
+    )
     from .tls_versiondata import TLSVersionData, TLSVersionDataTypedDict, Version
     from .torservicedescriptor import (
         TorServiceDescriptor,
@@ -2767,6 +2773,10 @@ __all__ = [
     "Iec608705104AsduTypedDict",
     "Iec608705104TypedDict",
     "Ike",
+    "IkeGroupProbe",
+    "IkeGroupProbeTypedDict",
+    "IkeSelection",
+    "IkeSelectionTypedDict",
     "IkeTypedDict",
     "IkeV1",
     "IkeV1TypedDict",
@@ -2868,6 +2878,7 @@ __all__ = [
     "KeyUsageTypedDict",
     "Keycloak",
     "KeycloakTypedDict",
+    "Kind",
     "Knxip",
     "KnxipDeviceInfo",
     "KnxipDeviceInfoTypedDict",
@@ -3671,6 +3682,7 @@ __all__ = [
     "TLSChain",
     "TLSChainTypedDict",
     "TLSGroupProbe",
+    "TLSGroupProbeResult",
     "TLSGroupProbeTypedDict",
     "TLSTypedDict",
     "TLSVersionData",
@@ -4878,6 +4890,12 @@ _dynamic_imports: dict[str, str] = {
     "Iec608705104AsduTypedDict": ".iec608705104_asdu",
     "Ike": ".ike",
     "IkeTypedDict": ".ike",
+    "IkeGroupProbe": ".ike_groupprobe",
+    "IkeGroupProbeTypedDict": ".ike_groupprobe",
+    "Kind": ".ike_groupprobe",
+    "Result": ".ike_groupprobe",
+    "IkeSelection": ".ike_selection",
+    "IkeSelectionTypedDict": ".ike_selection",
     "IkeV1": ".ike_v1",
     "IkeV1TypedDict": ".ike_v1",
     "IkeV2": ".ike_v2",
@@ -5829,8 +5847,8 @@ _dynamic_imports: dict[str, str] = {
     "VersionSelected": ".tls",
     "TLSChain": ".tls_chain",
     "TLSChainTypedDict": ".tls_chain",
-    "Result": ".tls_groupprobe",
     "TLSGroupProbe": ".tls_groupprobe",
+    "TLSGroupProbeResult": ".tls_groupprobe",
     "TLSGroupProbeTypedDict": ".tls_groupprobe",
     "TLSVersionData": ".tls_versiondata",
     "TLSVersionDataTypedDict": ".tls_versiondata",

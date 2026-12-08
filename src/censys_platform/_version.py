@@ -3,10 +3,10 @@
 import importlib.metadata
 
 __title__: str = "censys-platform"
-__version__: str = "0.16.12"
-__openapi_doc_version__: str = "1.0.167"
+__version__: str = "0.16.13"
+__openapi_doc_version__: str = "1.0.168"
 __gen_version__: str = "2.969.7"
-__user_agent__: str = "speakeasy-sdk/python 0.16.12 2.969.7 1.0.167 censys-platform"
+__user_agent__: str = "speakeasy-sdk/python 0.16.13 2.969.7 1.0.168 censys-platform"
 
 try:
     if __package__ is not None:
