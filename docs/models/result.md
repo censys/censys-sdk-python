@@ -1,6 +1,6 @@
 # Result
 
-accepted: the server chose an offered group. refused: the server answered but chose none. closed: the server closed the connection without a TLS reply. error: no usable answer (connect failure, timeout, unparseable reply).
+accepted: the responder chose an offered group. refused: the responder answered but chose none. no_reply: the responder did not reply. error: the set was not resolved, because of an unusable or unexpected reply or because the packet cap or the scan deadline was reached first; for IKEv2 ML-KEM as the key exchange, also when the responder chose a classical group although ML-KEM was offered first.
 
 ## Example Usage
 
@@ -20,5 +20,5 @@ value = Result.UNKNOWN
 | `UNKNOWN`  |            |
 | `ACCEPTED` | accepted   |
 | `REFUSED`  | refused    |
+| `NO_REPLY` | no_reply   |
 | `ERROR`    | error      |
-| `CLOSED`   | closed     |

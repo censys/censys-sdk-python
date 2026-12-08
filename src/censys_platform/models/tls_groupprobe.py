@@ -18,7 +18,7 @@ from typing import List, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
-class Result(str, Enum, metaclass=utils.OpenEnumMeta):
+class TLSGroupProbeResult(str, Enum, metaclass=utils.OpenEnumMeta):
     r"""accepted: the server chose an offered group. refused: the server answered but chose none. closed: the server closed the connection without a TLS reply. error: no usable answer (connect failure, timeout, unparseable reply)."""
 
     UNKNOWN = ""
@@ -31,7 +31,7 @@ class Result(str, Enum, metaclass=utils.OpenEnumMeta):
 class TLSGroupProbeTypedDict(TypedDict):
     offered: NotRequired[Nullable[List[str]]]
     r"""Key exchange groups offered on this connection, in order."""
-    result: NotRequired[Result]
+    result: NotRequired[TLSGroupProbeResult]
     r"""accepted: the server chose an offered group. refused: the server answered but chose none. closed: the server closed the connection without a TLS reply. error: no usable answer (connect failure, timeout, unparseable reply)."""
     selected: NotRequired[str]
     r"""Offered group the server chose; set only when the result is accepted."""
@@ -41,7 +41,7 @@ class TLSGroupProbe(BaseModel):
     offered: OptionalNullable[List[str]] = UNSET
     r"""Key exchange groups offered on this connection, in order."""
 
-    result: Optional[Result] = None
+    result: Optional[TLSGroupProbeResult] = None
     r"""accepted: the server chose an offered group. refused: the server answered but chose none. closed: the server closed the connection without a TLS reply. error: no usable answer (connect failure, timeout, unparseable reply)."""
 
     selected: Optional[str] = None
@@ -51,7 +51,7 @@ class TLSGroupProbe(BaseModel):
     def serialize_result(self, value):
         if isinstance(value, str):
             try:
-                return models.Result(value)
+                return models.TLSGroupProbeResult(value)
             except ValueError:
                 return value
         return value
