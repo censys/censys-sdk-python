@@ -32,6 +32,10 @@ class IkeV2TypedDict(TypedDict):
     pqc_groups: NotRequired[Nullable[List[str]]]
     r"""ML-KEM key exchange groups the responder accepted, e.g. mlkem768, offered either as the key exchange or in a hybrid key exchange (as an additional key exchange, RFC 9370), in the order the sets are defined. At most one accepted group per set probed, de-duplicated; a lower bound on what the responder accepts."""
     selection: NotRequired[IkeSelectionTypedDict]
+    vendor_id_hex: NotRequired[Nullable[List[str]]]
+    r"""The same vendor IDs as vendor_ids, in the same order, shown as hex: most are binary (often MD5 hashes) and unreadable as UTF-8."""
+    vendor_id_names: NotRequired[Nullable[List[str]]]
+    r"""Readable names for vendor_ids, in the same order and each once: the vendor or extension a known vendor ID stands for, e.g. NAT-T (RFC 3947), or the vendor ID itself if it is printable ASCII. Others are left out."""
     vendor_ids: NotRequired[Nullable[List[str]]]
 
 
@@ -57,6 +61,12 @@ class IkeV2(BaseModel):
 
     selection: Optional[IkeSelection] = None
 
+    vendor_id_hex: OptionalNullable[List[str]] = UNSET
+    r"""The same vendor IDs as vendor_ids, in the same order, shown as hex: most are binary (often MD5 hashes) and unreadable as UTF-8."""
+
+    vendor_id_names: OptionalNullable[List[str]] = UNSET
+    r"""Readable names for vendor_ids, in the same order and each once: the vendor or extension a known vendor ID stands for, e.g. NAT-T (RFC 3947), or the vendor ID itself if it is printable ASCII. Others are left out."""
+
     vendor_ids: OptionalNullable[List[str]] = UNSET
 
     @model_serializer(mode="wrap")
@@ -74,6 +84,8 @@ class IkeV2(BaseModel):
                 "ppk_supported",
                 "pqc_groups",
                 "selection",
+                "vendor_id_hex",
+                "vendor_id_names",
                 "vendor_ids",
             ]
         )
@@ -83,6 +95,8 @@ class IkeV2(BaseModel):
                 "group_probes",
                 "notify_message_types",
                 "pqc_groups",
+                "vendor_id_hex",
+                "vendor_id_names",
                 "vendor_ids",
             ]
         )

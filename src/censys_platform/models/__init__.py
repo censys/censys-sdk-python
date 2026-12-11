@@ -27,6 +27,7 @@ if TYPE_CHECKING:
         ArgocdSettingsOIDCConfig,
         ArgocdSettingsOIDCConfigTypedDict,
     )
+    from .aspnet import Aspnet, AspnetTypedDict
     from .assetcertificatelistinputbody import (
         AssetCertificateListInputBody,
         AssetCertificateListInputBodyTypedDict,
@@ -2222,6 +2223,8 @@ __all__ = [
     "ArgocdSettingsOIDCConfigTypedDict",
     "ArgocdSettingsTypedDict",
     "ArgocdTypedDict",
+    "Aspnet",
+    "AspnetTypedDict",
     "AssetCertificateListInputBody",
     "AssetCertificateListInputBodyTypedDict",
     "AssetChangeTypes",
@@ -4327,6 +4330,8 @@ _dynamic_imports: dict[str, str] = {
     "ArgocdSettingsTypedDict": ".argocd_settings",
     "ArgocdSettingsOIDCConfig": ".argocd_settings_oidcconfig",
     "ArgocdSettingsOIDCConfigTypedDict": ".argocd_settings_oidcconfig",
+    "Aspnet": ".aspnet",
+    "AspnetTypedDict": ".aspnet",
     "AssetCertificateListInputBody": ".assetcertificatelistinputbody",
     "AssetCertificateListInputBodyTypedDict": ".assetcertificatelistinputbody",
     "AssetHostListInputBody": ".assethostlistinputbody",

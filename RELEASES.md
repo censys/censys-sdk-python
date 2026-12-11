@@ -517,3 +517,13 @@ Based on:
 - [python v0.16.13] .
 ### Releases
 - [PyPI v0.16.13] https://pypi.org/project/censys-platform/0.16.13 - .
+
+## 2026-12-11 00:28:17
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.2 (2.970.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v0.16.14] .
+### Releases
+- [PyPI v0.16.14] https://pypi.org/project/censys-platform/0.16.14 - .

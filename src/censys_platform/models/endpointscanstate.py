@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .argocd import Argocd, ArgocdTypedDict
+from .aspnet import Aspnet, AspnetTypedDict
 from .chromedevtools import ChromeDevtools, ChromeDevtoolsTypedDict
 from .clickhousehttp import ClickHouseHTTP, ClickHouseHTTPTypedDict
 from .cobaltstrike import CobaltStrike, CobaltStrikeTypedDict
@@ -60,6 +61,7 @@ class EndpointScanStateTransportProtocol(str, Enum, metaclass=utils.OpenEnumMeta
 
 class EndpointScanStateTypedDict(TypedDict):
     argocd: NotRequired[ArgocdTypedDict]
+    aspnet: NotRequired[AspnetTypedDict]
     banner: NotRequired[str]
     banner_hash_sha256: NotRequired[str]
     chrome_devtools: NotRequired[ChromeDevtoolsTypedDict]
@@ -104,6 +106,8 @@ class EndpointScanStateTypedDict(TypedDict):
 
 class EndpointScanState(BaseModel):
     argocd: Optional[Argocd] = None
+
+    aspnet: Optional[Aspnet] = None
 
     banner: Optional[str] = None
 
@@ -202,6 +206,7 @@ class EndpointScanState(BaseModel):
         optional_fields = set(
             [
                 "argocd",
+                "aspnet",
                 "banner",
                 "banner_hash_sha256",
                 "chrome_devtools",
