@@ -1,10 +1,12 @@
 import os
+import random
 import time
 from datetime import date, datetime, timedelta, timezone
 
 import pytest
 
 from censys_platform import SDK, models
+from censys_platform.utils import BackoffStrategy, RetryConfig
 
 
 # ---------------------------------------------------------------------------
@@ -36,7 +38,16 @@ def sdk_client():
     org_id = os.getenv("CENSYS_ORG_ID")
     assert api_key, "CENSYS_PAT environment variable must be set"
     assert org_id, "CENSYS_ORG_ID environment variable must be set"
-    return SDK(personal_access_token=api_key, organization_id=org_id)
+    # The test suites of all SDKs share one user, so requests can collide on
+    # its concurrency limit (429). Retry with backoff.
+    return SDK(
+        personal_access_token=api_key,
+        organization_id=org_id,
+        timeout_ms=30_000,
+        retry_config=RetryConfig(
+            "backoff", BackoffStrategy(500, 5000, 1.5, 20000), False
+        ),
+    )
 
 
 @pytest.fixture
@@ -100,11 +111,13 @@ class TestGlobalData_Hosts:
             assert res is not None
 
     def test_get_host_timeline(self, sdk_client):
+        # start_time is the newest bound, end_time the oldest.
+        start_time = datetime.now(timezone.utc) - timedelta(days=1)
         with sdk_client as s:
             res = s.global_data.get_host_timeline(
                 host_id="125.13.31.107",
-                start_time=datetime(2025, 3, 20, tzinfo=timezone.utc),
-                end_time=datetime(2025, 3, 22, tzinfo=timezone.utc),
+                start_time=start_time,
+                end_time=start_time - timedelta(days=2),
             )
             assert res is not None
 
@@ -398,17 +411,14 @@ class TestThreatHunting:
             assert res is not None
 
     def test_create_and_get_tracked_scan(self, sdk_client):
+        # A random port avoids the per-target live scan limit.
+        port = random.randint(1, 65535)
         with sdk_client as s:
-            try:
-                create_res = s.threat_hunting.create_tracked_scan(
-                    scans_discovery_input_body={
-                        "target": {"host_port": {"ip": "1.1.1.1", "port": 443}}
-                    }
-                )
-            except models.SDKError as e:
-                if e.status_code == 429:
-                    pytest.skip("Rate limited (429)")
-                raise
+            create_res = s.threat_hunting.create_tracked_scan(
+                scans_discovery_input_body={
+                    "target": {"host_port": {"ip": "1.1.1.1", "port": port}}
+                }
+            )
             assert create_res is not None
             scan_id = create_res.result.result.tracked_scan_id
             assert scan_id is not None
