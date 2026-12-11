@@ -18,20 +18,32 @@ class NetworkLogResourceInfoTypedDict(TypedDict):
     r"""Hostname from the URL."""
     md5: NotRequired[str]
     r"""MD5 hash of the resource content."""
+    method: NotRequired[str]
+    r"""HTTP request method (e.g., GET, POST)."""
     mime_type: NotRequired[str]
     r"""MIME type of the resource."""
     path: NotRequired[str]
     r"""Path from the URL."""
     port: NotRequired[str]
     r"""Port from the URL."""
+    protocol: NotRequired[str]
+    r"""Protocol the response was received over (e.g., http/1.1, h2, h3)."""
+    redirect_to: NotRequired[str]
+    r"""Absolute URL from the Location header of a 3xx response."""
+    resource_type: NotRequired[str]
+    r"""What the browser loaded the resource as (e.g., document, script, stylesheet, image, xhr)."""
     scheme: NotRequired[str]
     r"""URL scheme (e.g., http, https)."""
+    server_ip: NotRequired[str]
+    r"""IP address of the server that sent the response."""
     sha1: NotRequired[str]
     r"""SHA-1 hash of the resource content."""
     sha256: NotRequired[str]
     r"""SHA-256 hash of the resource content."""
     size: NotRequired[int]
     r"""Size of the resource in bytes."""
+    status_code: NotRequired[int]
+    r"""HTTP status code of the response."""
     url: NotRequired[str]
     r"""Full URL of the resource."""
 
@@ -43,6 +55,9 @@ class NetworkLogResourceInfo(BaseModel):
     md5: Optional[str] = None
     r"""MD5 hash of the resource content."""
 
+    method: Optional[str] = None
+    r"""HTTP request method (e.g., GET, POST)."""
+
     mime_type: Optional[str] = None
     r"""MIME type of the resource."""
 
@@ -52,8 +67,20 @@ class NetworkLogResourceInfo(BaseModel):
     port: Optional[str] = None
     r"""Port from the URL."""
 
+    protocol: Optional[str] = None
+    r"""Protocol the response was received over (e.g., http/1.1, h2, h3)."""
+
+    redirect_to: Optional[str] = None
+    r"""Absolute URL from the Location header of a 3xx response."""
+
+    resource_type: Optional[str] = None
+    r"""What the browser loaded the resource as (e.g., document, script, stylesheet, image, xhr)."""
+
     scheme: Optional[str] = None
     r"""URL scheme (e.g., http, https)."""
+
+    server_ip: Optional[str] = None
+    r"""IP address of the server that sent the response."""
 
     sha1: Optional[str] = None
     r"""SHA-1 hash of the resource content."""
@@ -63,6 +90,9 @@ class NetworkLogResourceInfo(BaseModel):
 
     size: Optional[int] = None
     r"""Size of the resource in bytes."""
+
+    status_code: Optional[int] = None
+    r"""HTTP status code of the response."""
 
     url: Optional[str] = None
     r"""Full URL of the resource."""
@@ -76,13 +106,19 @@ class NetworkLogResourceInfo(BaseModel):
             [
                 "host",
                 "md5",
+                "method",
                 "mime_type",
                 "path",
                 "port",
+                "protocol",
+                "redirect_to",
+                "resource_type",
                 "scheme",
+                "server_ip",
                 "sha1",
                 "sha256",
                 "size",
+                "status_code",
                 "url",
             ]
         )
