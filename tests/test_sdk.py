@@ -41,7 +41,7 @@ def sdk_client():
     # The test suites of all SDKs share one user, so requests can collide on
     # its concurrency limit (429). Retry with backoff.
     return SDK(
-        personal_access_token=api_key,
+        security=models.Security(personal_access_token=api_key),
         organization_id=org_id,
         timeout_ms=30_000,
         retry_config=RetryConfig(
