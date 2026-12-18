@@ -927,6 +927,7 @@ if TYPE_CHECKING:
     )
     from .othername import OtherName, OtherNameTypedDict
     from .otlpgrpc import OtlpGrpc, OtlpGrpcTypedDict
+    from .packageurl import PackageURL, PackageURLTypedDict
     from .paginationinfo import PaginationInfo, PaginationInfoTypedDict
     from .pantiltzoomcapabilities import (
         PanTiltZoomCapabilities,
@@ -1345,6 +1346,10 @@ if TYPE_CHECKING:
         Two,
         TwoTypedDict,
     )
+    from .schemeserviceaccount import (
+        SchemeServiceAccount,
+        SchemeServiceAccountTypedDict,
+    )
     from .scpi import Scpi, ScpiTypedDict
     from .screenshot import Screenshot, ScreenshotTypedDict
     from .sdkerror import SDKError
@@ -1437,6 +1442,11 @@ if TYPE_CHECKING:
     from .snmp_system import SnmpSystem, SnmpSystemTypedDict
     from .snmp_system_services import SnmpSystemServices, SnmpSystemServicesTypedDict
     from .socks import Socks, SocksTypedDict
+    from .softwareattribute import (
+        SoftwareAttribute,
+        SoftwareAttributeSource,
+        SoftwareAttributeTypedDict,
+    )
     from .sourceusagebreakdown import (
         SourceUsageBreakdown,
         SourceUsageBreakdownTypedDict,
@@ -3169,6 +3179,8 @@ __all__ = [
     "OtherNameTypedDict",
     "OtlpGrpc",
     "OtlpGrpcTypedDict",
+    "PackageURL",
+    "PackageURLTypedDict",
     "PaginationInfo",
     "PaginationInfoTypedDict",
     "PanTiltZoomCapabilities",
@@ -3539,6 +3551,8 @@ __all__ = [
     "ScansRescanInputBodyTarget",
     "ScansRescanInputBodyTargetTypedDict",
     "ScansRescanInputBodyTypedDict",
+    "SchemeServiceAccount",
+    "SchemeServiceAccountTypedDict",
     "Scope",
     "ScoreLevel",
     "Scpi",
@@ -3639,6 +3653,9 @@ __all__ = [
     "SnmpTypedDict",
     "Socks",
     "SocksTypedDict",
+    "SoftwareAttribute",
+    "SoftwareAttributeSource",
+    "SoftwareAttributeTypedDict",
     "Source",
     "SourceUsageBreakdown",
     "SourceUsageBreakdownTypedDict",
@@ -5285,6 +5302,8 @@ _dynamic_imports: dict[str, str] = {
     "OtherNameTypedDict": ".othername",
     "OtlpGrpc": ".otlpgrpc",
     "OtlpGrpcTypedDict": ".otlpgrpc",
+    "PackageURL": ".packageurl",
+    "PackageURLTypedDict": ".packageurl",
     "PaginationInfo": ".paginationinfo",
     "PaginationInfoTypedDict": ".paginationinfo",
     "PanTiltZoomCapabilities": ".pantiltzoomcapabilities",
@@ -5641,6 +5660,8 @@ _dynamic_imports: dict[str, str] = {
     "TargetWebOriginTypedDict": ".scansrescaninputbody",
     "Two": ".scansrescaninputbody",
     "TwoTypedDict": ".scansrescaninputbody",
+    "SchemeServiceAccount": ".schemeserviceaccount",
+    "SchemeServiceAccountTypedDict": ".schemeserviceaccount",
     "Scpi": ".scpi",
     "ScpiTypedDict": ".scpi",
     "Screenshot": ".screenshot",
@@ -5740,6 +5761,9 @@ _dynamic_imports: dict[str, str] = {
     "SnmpSystemServicesTypedDict": ".snmp_system_services",
     "Socks": ".socks",
     "SocksTypedDict": ".socks",
+    "SoftwareAttribute": ".softwareattribute",
+    "SoftwareAttributeSource": ".softwareattribute",
+    "SoftwareAttributeTypedDict": ".softwareattribute",
     "SourceUsageBreakdown": ".sourceusagebreakdown",
     "SourceUsageBreakdownTypedDict": ".sourceusagebreakdown",
     "Spice": ".spice",

@@ -12,7 +12,7 @@ from censys_platform.types import OptionalNullable, UNSET
 import httpx
 import importlib
 import sys
-from typing import Any, Callable, Dict, Optional, TYPE_CHECKING, Union, cast
+from typing import Callable, Dict, Optional, TYPE_CHECKING, Union, cast
 import weakref
 
 if TYPE_CHECKING:
@@ -54,7 +54,7 @@ class SDK(BaseSDK):
 
     def __init__(
         self,
-        personal_access_token: Union[str, Callable[[], str]],
+        security: Union[models.Security, Callable[[], models.Security]],
         organization_id: Optional[str] = None,
         server_idx: Optional[int] = None,
         url_params: Optional[Dict[str, str]] = None,
@@ -67,7 +67,7 @@ class SDK(BaseSDK):
     ) -> None:
         r"""Instantiates the SDK configuring it with the provided parameters.
 
-        :param personal_access_token: The personal_access_token required for authentication
+        :param security: The security details required for authentication
         :param organization_id: Configures the organization_id parameter for all supported operations
         :param server_idx: The index of the server to use for all methods
         :param server_url: The server URL to use for all methods
@@ -97,17 +97,6 @@ class SDK(BaseSDK):
         assert issubclass(
             type(async_client), AsyncHttpClient
         ), "The provided async_client must implement the AsyncHttpClient protocol."
-
-        security: Any = None
-        if personal_access_token is None:
-            security = None
-        elif callable(personal_access_token):
-            # pylint: disable=unnecessary-lambda-assignment
-            security = lambda: models.Security(
-                personal_access_token=personal_access_token()
-            )
-        else:
-            security = models.Security(personal_access_token=personal_access_token)
 
         if server_url is not None:
             if url_params is not None:

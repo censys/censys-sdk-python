@@ -36,12 +36,15 @@ Retrieve information about multiple certificates. You can retrieve up to 1,000 c
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-asset-certificate-list-post" method="post" path="/v3/global/asset/certificate" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.get_certificates(asset_certificate_list_input_body={
@@ -84,12 +87,15 @@ Retrieve the raw PEM-encoded format for multiple certificates. You can retrieve 
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-asset-certificate-list-raw-post" method="post" path="/v3/global/asset/certificate/raw" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.get_certificates_raw(asset_certificate_list_input_body={
@@ -132,12 +138,15 @@ Retrieve information about a single certificate. A certificate ID is its SHA-256
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-asset-certificate" method="get" path="/v3/global/asset/certificate/{certificate_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.get_certificate(certificate_id="3daf2843a77b6f4e6af43cd9b6f6746053b8c928e056e8a724808db8905a94cf", fields="fingerprint_sha256,parsed.subject_dn", exclude_fields="names,fingerprint_sha1")
@@ -178,12 +187,15 @@ Retrieve the raw PEM-encoded format of a certificate. A certificate ID is its SH
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-asset-certificate-raw" method="get" path="/v3/global/asset/certificate/{certificate_id}/raw" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.get_certificate_raw(certificate_id="3daf2843a77b6f4e6af43cd9b6f6746053b8c928e056e8a724808db8905a94cf")
@@ -222,12 +234,15 @@ Retrieve enrichment data for a single host. This endpoint is optimized for high-
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-asset-host-enrichment" method="get" path="/v3/global/asset/enrichment/host/{host_ip}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.get_host_enrichment(host_ip="8.8.8.8", fields="ip,greynoise.classification,third_party.mallory", exclude_fields="whois,services")
@@ -269,13 +284,16 @@ Retrieve information about multiple hosts. You can retrieve up to 100 hosts per 
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-asset-host-list-post" method="post" path="/v3/global/asset/host" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 from censys_platform.utils import parse_datetime
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.get_hosts(asset_host_list_input_body={
@@ -319,13 +337,16 @@ Retrieve information about a single host. A host ID is its IP address. Use `fiel
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-asset-host" method="get" path="/v3/global/asset/host/{host_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 from censys_platform.utils import parse_datetime
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.get_host(host_id="8.8.8.8", at_time=parse_datetime("2025-01-01T00:00:00Z"), fields="ip,services.port,services.protocol", exclude_fields="services.banner,services.cert")
@@ -373,7 +394,9 @@ from censys_platform import SDK
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.list_services_on_host(request={
@@ -419,13 +442,16 @@ Retrieve event history for a host. A host ID is its IP address.<br><br>Note that
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-asset-host-timeline" method="get" path="/v3/global/asset/host/{host_id}/timeline" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 from censys_platform.utils import parse_datetime
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.get_host_timeline(host_id="8.8.8.8", start_time=parse_datetime("2025-01-02T00:00:00Z"), end_time=parse_datetime("2025-01-01T00:00:00Z"))
@@ -466,13 +492,16 @@ Retrieve information about multiple web properties. You can retrieve up to 100 w
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-asset-webproperty-list-post" method="post" path="/v3/global/asset/webproperty" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 from censys_platform.utils import parse_datetime
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.get_web_properties(asset_webproperty_list_input_body={
@@ -516,13 +545,16 @@ Retrieve information about a single web property. Web properties are identified 
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-asset-webproperty" method="get" path="/v3/global/asset/webproperty/{webproperty_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 from censys_platform.utils import parse_datetime
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.get_web_property(webproperty_id="platform.censys.io:80", at_time=parse_datetime("2025-01-01T00:00:00Z"), fields="hostname,port,tls.cipher_selected", exclude_fields="cert,endpoints.http.body")
@@ -564,13 +596,16 @@ Retrieve event history for a web property. Web properties are identified using a
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-asset-webproperty-timeline" method="get" path="/v3/global/asset/webproperty/{webproperty_id}/timeline" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 from censys_platform.utils import parse_datetime
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.get_web_property_timeline(webproperty_id="platform.censys.io:80", start_time=parse_datetime("2025-01-02T00:00:00Z"), end_time=parse_datetime("2025-01-01T00:00:00Z"))
@@ -617,7 +652,9 @@ from censys_platform import SDK
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.list_dns_ip_resolution_bounds(request={
@@ -669,7 +706,9 @@ from censys_platform import SDK
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.list_dns_ip_resolution_ranges(request={
@@ -722,7 +761,9 @@ from censys_platform import SDK
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.list_dns_name_resolution_bounds(request={
@@ -774,7 +815,9 @@ from censys_platform import SDK
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.list_dns_name_resolution_ranges(request={
@@ -820,12 +863,15 @@ Initiate a rescan for a known host service at a specific IP and port (`ip:port`)
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-scans-rescan" method="post" path="/v3/global/scans/rescan" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.create_tracked_scan(scans_rescan_input_body={
@@ -871,12 +917,15 @@ Retrieve the current status of a scan by its ID. This endpoint works for both [L
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-scans-get" method="get" path="/v3/global/scans/{scan_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.get_tracked_scan(scan_id="5f39588f-d4c5-48e5-8894-0bb5918c28fa")
@@ -915,12 +964,15 @@ Aggregate results for a Platform search query. This functionality is equivalent 
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-search-aggregate" method="post" path="/v3/global/search/aggregate" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.aggregate(search_aggregate_input_body={
@@ -963,12 +1015,15 @@ Convert Censys Search Language queries used in Legacy Search into Censys Query L
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-search-convert" method="post" path="/v3/global/search/convert" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.convert_legacy_search_queries(search_convert_query_input_body={
@@ -1013,12 +1068,15 @@ Run a search query across Censys data. Reference the [documentation on Censys Qu
 
 <!-- UsageSnippet language="python" operationID="v3-globaldata-search-query" method="post" path="/v3/global/search/query" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.search(search_query_input_body={

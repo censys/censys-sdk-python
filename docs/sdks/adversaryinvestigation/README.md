@@ -28,12 +28,15 @@ Create an asynchronous CensEye pivot analysis job for a host, web property, or c
 
 <!-- UsageSnippet language="python" operationID="v3-threathunting-censeye-jobs-create" method="post" path="/v3/threat-hunting/censeye/jobs" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.adversary_investigation.create_censeye_job(create_censeye_job_input_body={
@@ -78,12 +81,15 @@ Retrieve the current status of a CensEye pivot analysis job. Use this to poll fo
 
 <!-- UsageSnippet language="python" operationID="v3-threathunting-censeye-jobs-get" method="get" path="/v3/threat-hunting/censeye/jobs/{job_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.adversary_investigation.get_censeye_job(job_id="3c47b971-5db6-4a9e-8d59-14fc0486172b")
@@ -122,12 +128,15 @@ Retrieve the results of a completed CensEye pivot analysis job. Use this endpoin
 
 <!-- UsageSnippet language="python" operationID="v3-threathunting-censeye-job-results" method="get" path="/v3/threat-hunting/censeye/jobs/{job_id}/results" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.adversary_investigation.get_censeye_job_results(job_id="e58e9a0e-e104-42cf-9d0e-fe88713bc6e3", page_size=100)
@@ -168,12 +177,15 @@ Retrieve the historical observations of hosts associated with a certificate. Use
 
 <!-- UsageSnippet language="python" operationID="v3-threathunting-get-host-observations-with-certificate" method="get" path="/v3/threat-hunting/certificate/{certificate_id}/observations/hosts" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.adversary_investigation.get_host_observations_with_certificate(request={
@@ -224,7 +236,9 @@ from censys_platform import SDK
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.adversary_investigation.create_investigation_file_upload(create_investigation_file_input_body={
@@ -267,12 +281,15 @@ List the AI investigations you have started. The most recent investigations are 
 
 <!-- UsageSnippet language="python" operationID="v3-threathunting-investigations-jobs-list" method="get" path="/v3/threat-hunting/investigations/jobs" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.adversary_investigation.list_investigation_jobs(page_size=50)
@@ -312,13 +329,16 @@ Start an [AI investigation](https://docs.censys.com/docs/platform-ai-investigati
 
 <!-- UsageSnippet language="python" operationID="v3-threathunting-investigations-jobs-create" method="post" path="/v3/threat-hunting/investigations/jobs" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 from censys_platform.utils import parse_datetime
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.adversary_investigation.create_investigation_job(create_investigation_job_input_body={
@@ -367,12 +387,15 @@ Retrieve the status of one AI investigation. Poll this endpoint until the invest
 
 <!-- UsageSnippet language="python" operationID="v3-threathunting-investigations-jobs-get" method="get" path="/v3/threat-hunting/investigations/jobs/{job_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.adversary_investigation.get_investigation_job(job_id="9f1c7f36-34af-416b-82b3-b496756f4d5e")
@@ -411,12 +434,15 @@ Download the ZIP archive that contains a completed AI investigation's report and
 
 <!-- UsageSnippet language="python" operationID="v3-threathunting-investigations-jobs-results" method="get" path="/v3/threat-hunting/investigations/jobs/{job_id}/results" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.adversary_investigation.get_investigation_job_results(job_id="abfb0cd9-3719-491a-be31-8dbbaaff559c")
@@ -455,12 +481,15 @@ Retrieve your organization's investigation limit, current usage, and the number 
 
 <!-- UsageSnippet language="python" operationID="v3-threathunting-investigations-usage-get" method="get" path="/v3/threat-hunting/investigations/usage" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.adversary_investigation.get_investigation_usage()
@@ -498,12 +527,15 @@ Initiate a scan to look for a currently unobserved service at a specific IP and 
 
 <!-- UsageSnippet language="python" operationID="v3-threathunting-scans-discovery" method="post" path="/v3/threat-hunting/scans/discovery" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.adversary_investigation.create_tracked_scan(scans_discovery_input_body={
@@ -549,12 +581,15 @@ Retrieve a list of active threats observed by Censys by aggregating threat IDs a
 
 <!-- UsageSnippet language="python" operationID="v3-threathunting-threats-list" method="get" path="/v3/threat-hunting/threats" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.adversary_investigation.list_threats(query="*")
@@ -593,12 +628,15 @@ Get counts of web assets for specific field-value pairs and combinations of fiel
 
 <!-- UsageSnippet language="python" operationID="v3-threathunting-value-counts" method="post" path="/v3/threat-hunting/value-counts" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.adversary_investigation.value_counts(search_value_counts_input_body={

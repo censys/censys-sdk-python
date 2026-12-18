@@ -1,12 +1,15 @@
 <!-- Start SDK Example Usage [usage] -->
 ```python
 # Synchronous Example
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.search(search_query_input_body={
@@ -28,13 +31,16 @@ The same SDK client can also be used to make asynchronous requests by importing 
 ```python
 # Asynchronous Example
 import asyncio
+import censys_platform
 from censys_platform import SDK
 
 async def main():
 
     async with SDK(
         organization_id="<id>",
-        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+        security=censys_platform.Security(
+            personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+        ),
     ) as sdk:
 
         res = await sdk.global_data.search_async(search_query_input_body={

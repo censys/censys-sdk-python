@@ -171,6 +171,7 @@ from .smtp import SMTP, SMTPTypedDict
 from .smux import Smux, SmuxTypedDict
 from .snmp import Snmp, SnmpTypedDict
 from .socks import Socks, SocksTypedDict
+from .softwareattribute import SoftwareAttribute, SoftwareAttributeTypedDict
 from .spice import Spice, SpiceTypedDict
 from .spotifyconnect import SpotifyConnect, SpotifyConnectTypedDict
 from .ssdp import Ssdp, SsdpTypedDict
@@ -408,7 +409,7 @@ class ServiceTypedDict(TypedDict):
     smux: NotRequired[SmuxTypedDict]
     snmp: NotRequired[SnmpTypedDict]
     socks: NotRequired[SocksTypedDict]
-    software: NotRequired[Nullable[List[AttributeTypedDict]]]
+    software: NotRequired[Nullable[List[SoftwareAttributeTypedDict]]]
     spice: NotRequired[SpiceTypedDict]
     spotify_connect: NotRequired[SpotifyConnectTypedDict]
     ssdp: NotRequired[SsdpTypedDict]
@@ -798,7 +799,7 @@ class Service(BaseModel):
 
     socks: Optional[Socks] = None
 
-    software: OptionalNullable[List[Attribute]] = UNSET
+    software: OptionalNullable[List[SoftwareAttribute]] = UNSET
 
     spice: Optional[Spice] = None
 

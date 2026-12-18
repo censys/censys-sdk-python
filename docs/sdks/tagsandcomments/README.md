@@ -32,12 +32,15 @@ Retrieve a paginated list of comments in your organization. Use query parameters
 
 <!-- UsageSnippet language="python" operationID="v3-comments-list-comments" method="get" path="/v3/comments" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.list_comments(request={})
@@ -75,12 +78,15 @@ Add a comment on an asset in your organization.<br><br>This endpoint does not co
 
 <!-- UsageSnippet language="python" operationID="v3-comments-create-comment" method="post" path="/v3/comments" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.create_comment(create_comment_input_body={
@@ -122,12 +128,15 @@ Delete a comment. Only the comment's creator or an organization admin can delete
 
 <!-- UsageSnippet language="python" operationID="v3-comments-delete-comment" method="delete" path="/v3/comments/{comment_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.delete_comment(comment_id="e6faeec1-9f2b-49af-a7e6-119b37d54575")
@@ -166,12 +175,15 @@ Update the body of an existing comment. Only the comment's creator can update it
 
 <!-- UsageSnippet language="python" operationID="v3-comments-update-comment" method="put" path="/v3/comments/{comment_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.update_comment(comment_id="361c6ff7-2549-4a6d-b212-8ce011a86612", update_comment_input_body={
@@ -213,12 +225,15 @@ Retrieve a paginated list of tags in your organization. Private tags created by 
 
 <!-- UsageSnippet language="python" operationID="v3-tags-list-tags" method="get" path="/v3/tags" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.list_tags(request={})
@@ -262,7 +277,9 @@ from censys_platform import SDK
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.create_tag(create_tag_input_body={
@@ -304,12 +321,15 @@ Delete a tag and all of its assignments from your organization. This action is p
 
 <!-- UsageSnippet language="python" operationID="v3-tags-delete-tag" method="delete" path="/v3/tags/{tag_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.delete_tag(tag_id="8e09cd66-475a-4284-88f2-228e9d76dd20")
@@ -348,12 +368,15 @@ Retrieve a tag by its ID or name. Tag names are unique within an organization an
 
 <!-- UsageSnippet language="python" operationID="v3-tags-get-tag" method="get" path="/v3/tags/{tag_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.get_tag(tag_id="123e4567-e89b-12d3-a456-426614174000")
@@ -392,12 +415,15 @@ Update an existing tag in your organization. Only the fields provided in the req
 
 <!-- UsageSnippet language="python" operationID="v3-tags-update-tag" method="put" path="/v3/tags/{tag_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.update_tag(tag_id="8367b125-0db2-4688-accc-c2a97a4bdc56", update_tag_input_body={})
@@ -437,12 +463,15 @@ Retrieve a paginated list of assignments for a tag in your organization. Use que
 
 <!-- UsageSnippet language="python" operationID="v3-tags-list-assignments" method="get" path="/v3/tags/{tag_id}/assignments" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.list_tag_assignments(request={
@@ -483,12 +512,15 @@ Assign a tag to an asset. Tag assignments are only visible to members of your or
 
 <!-- UsageSnippet language="python" operationID="v3-tags-create-assignment" method="post" path="/v3/tags/{tag_id}/assignments" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.create_tag_assignment(tag_id="2063be9e-6fe8-43db-9f99-815ede3d1b5c", create_tag_assignment_input_body={
@@ -530,12 +562,15 @@ Start a long-running operation that assigns a tag to every asset matching a CenQ
 
 <!-- UsageSnippet language="python" operationID="v3-tags-bulk-create-assignments" method="post" path="/v3/tags/{tag_id}/assignments/bulk-create" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.bulk_create_tag_assignments(tag_id="1de943e6-02d8-47bb-8655-559621fc968c", bulk_create_tag_assignments_input_body={
@@ -577,12 +612,15 @@ Start a long-running operation that removes a tag from its assigned assets, opti
 
 <!-- UsageSnippet language="python" operationID="v3-tags-bulk-delete-assignments" method="post" path="/v3/tags/{tag_id}/assignments/bulk-delete" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.bulk_delete_tag_assignments(tag_id="4fb0c28f-5f77-4d94-8d15-c0c621009061", bulk_delete_tag_assignments_input_body={})
@@ -622,12 +660,15 @@ Remove a tag assignment from an asset. This action is permanent and cannot be un
 
 <!-- UsageSnippet language="python" operationID="v3-tags-delete-assignment" method="delete" path="/v3/tags/{tag_id}/assignments/{assignment_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.delete_tag_assignment(tag_id="ad98c1dc-289b-4487-b11f-d41cd4391806", assignment_id="35060ce7-9fe8-4c5f-9889-efb0572473c2")
@@ -667,12 +708,15 @@ Retrieve a paginated list of bulk tag operations. Provide a tag ID in the path t
 
 <!-- UsageSnippet language="python" operationID="v3-tags-list-operations" method="get" path="/v3/tags/{tag_id}/operations" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.list_tag_operations(request={
@@ -712,12 +756,15 @@ Retrieve a single bulk tag operation by ID, including its current status and pro
 
 <!-- UsageSnippet language="python" operationID="v3-tags-get-operation" method="get" path="/v3/tags/{tag_id}/operations/{operation_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.get_tag_operation(tag_id="7fd3732a-0f74-46ae-9b99-cf8d471365c7", operation_id="1d645480-2c36-4fbe-b3ee-eabcaa515ece")
@@ -757,12 +804,15 @@ Request cancellation of an in-progress bulk tag operation. Cancellation is coope
 
 <!-- UsageSnippet language="python" operationID="v3-tags-cancel-operation" method="post" path="/v3/tags/{tag_id}/operations/{operation_id}/cancel" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.tags_and_comments.cancel_tag_operation(tag_id="59da45bf-13dd-4601-8b86-c3af7e33fd9a", operation_id="174d4e39-b9c5-4b3f-aa69-5937abd03e40")
