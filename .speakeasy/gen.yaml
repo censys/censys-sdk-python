@@ -17,7 +17,7 @@ generation:
     nameOverrideFeb2026: false
     openSingleValueEnumsOct2026: false
   auth:
-    oAuth2ClientCredentialsEnabled: false
+    oAuth2ClientCredentialsEnabled: true
     oAuth2PasswordEnabled: false
     hoistGlobalSecurity: true
   schemas:
