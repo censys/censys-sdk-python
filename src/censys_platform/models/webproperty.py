@@ -7,6 +7,7 @@ from .endpointscanstate import EndpointScanState, EndpointScanStateTypedDict
 from .jarmscan import JarmScan, JarmScanTypedDict
 from .label import Label, LabelTypedDict
 from .risk import Risk, RiskTypedDict
+from .softwareattribute import SoftwareAttribute, SoftwareAttributeTypedDict
 from .threat import Threat, ThreatTypedDict
 from .tls import TLS, TLSTypedDict
 from .vuln import Vuln, VulnTypedDict
@@ -38,7 +39,7 @@ class WebpropertyTypedDict(TypedDict):
     operating_systems: NotRequired[Nullable[List[AttributeTypedDict]]]
     port: NotRequired[int]
     scan_time: NotRequired[str]
-    software: NotRequired[Nullable[List[AttributeTypedDict]]]
+    software: NotRequired[Nullable[List[SoftwareAttributeTypedDict]]]
     threats: NotRequired[Nullable[List[ThreatTypedDict]]]
     tls: NotRequired[TLSTypedDict]
     vulns: NotRequired[Nullable[List[VulnTypedDict]]]
@@ -69,7 +70,7 @@ class Webproperty(BaseModel):
 
     scan_time: Optional[str] = None
 
-    software: OptionalNullable[List[Attribute]] = UNSET
+    software: OptionalNullable[List[SoftwareAttribute]] = UNSET
 
     threats: OptionalNullable[List[Threat]] = UNSET
 

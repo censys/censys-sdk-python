@@ -27,11 +27,14 @@ Retrieve an organization's details, including the count of users broken down by 
 
 <!-- UsageSnippet language="python" operationID="v3-accountmanagement-org-details" method="get" path="/v3/accounts/organizations/{organization_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.get_organization_details(organization_id="11111111-2222-3333-4444-555555555555", include_modules=False, include_member_counts=False)
@@ -71,11 +74,14 @@ Retrieve credit balance and expiration information for an organization. <br><br>
 
 <!-- UsageSnippet language="python" operationID="v3-accountmanagement-org-credits" method="get" path="/v3/accounts/organizations/{organization_id}/credits" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.get_organization_credits(organization_id="11111111-2222-3333-4444-555555555555")
@@ -113,12 +119,15 @@ Retrieve credit information for an organization over a specific date range. You 
 
 <!-- UsageSnippet language="python" operationID="v3-accountmanagement-org-credits-usage" method="get" path="/v3/accounts/organizations/{organization_id}/credits/usage" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 from datetime import date
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.get_organization_credit_usage(request={
@@ -161,11 +170,14 @@ Invite a user to an organization. The user will receive an email to join the org
 
 <!-- UsageSnippet language="python" operationID="v3-accountmanagement-invite-user-to-org" method="post" path="/v3/accounts/organizations/{organization_id}/invitations" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.invite_user_to_organization(organization_id="11111111-2222-3333-4444-555555555555", invite_member_input_body={
@@ -206,11 +218,14 @@ Retrieve a paginated list of an organization's users and their details, includin
 
 <!-- UsageSnippet language="python" operationID="v3-accountmanagement-list-org-members" method="get" path="/v3/accounts/organizations/{organization_id}/members" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.list_organization_members(organization_id="11111111-2222-3333-4444-555555555555", page_size=10)
@@ -250,11 +265,14 @@ Remove a user from an organization. This is equivalent to [removing a user via t
 
 <!-- UsageSnippet language="python" operationID="v3-accountmanagement-remove-org-member" method="delete" path="/v3/accounts/organizations/{organization_id}/members/{user_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.remove_organization_member(organization_id="11111111-2222-3333-4444-555555555555", user_id="11111111-2222-3333-4444-555555555555")
@@ -293,11 +311,14 @@ Update the [Platform-wide roles](https://docs.censys.com/docs/role-based-access-
 
 <!-- UsageSnippet language="python" operationID="v3-accountmanagement-update-org-member" method="patch" path="/v3/accounts/organizations/{organization_id}/members/{user_id}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.update_organization_member(organization_id="11111111-2222-3333-4444-555555555555", user_id="11111111-2222-3333-4444-555555555555", update_member_role_input_body={
@@ -339,12 +360,15 @@ Retrieve credit consumption information for a user in an organization over a spe
 
 <!-- UsageSnippet language="python" operationID="v3-accountmanagement-member-credits-usage" method="get" path="/v3/accounts/organizations/{organization_id}/members/{user_id}/credits/usage" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 from datetime import date
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.get_member_credit_usage(request={
@@ -388,11 +412,14 @@ Remove a user's access to the specified module. Only users with the Platform Adm
 
 <!-- UsageSnippet language="python" operationID="v3-accountmanagement-remove-member-module" method="delete" path="/v3/accounts/organizations/{organization_id}/members/{user_id}/modules/{module}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.remove_organization_member_module(organization_id="11111111-2222-3333-4444-555555555555", user_id="11111111-2222-3333-4444-555555555555", module="<value>")
@@ -432,11 +459,14 @@ Assign a [module role](https://docs.censys.com/docs/role-based-access-control#mo
 
 <!-- UsageSnippet language="python" operationID="v3-accountmanagement-set-member-module-role" method="put" path="/v3/accounts/organizations/{organization_id}/members/{user_id}/modules/{module}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.set_organization_member_module_role(organization_id="11111111-2222-3333-4444-555555555555", user_id="11111111-2222-3333-4444-555555555555", module="<value>", set_member_module_role_input_body={
@@ -479,11 +509,14 @@ Retrieve your Free user account credit balance and refresh information. To retri
 
 <!-- UsageSnippet language="python" operationID="v3-accountmanagement-user-credits" method="get" path="/v3/accounts/users/credits" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.get_user_credits()
@@ -526,7 +559,9 @@ from datetime import date
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.get_user_credits_usage(granularity=censys_platform.V3AccountmanagementUserCreditsUsageQueryParamGranularity.DAILY, date_="2025-11-01", start_date=date.fromisoformat("2025-11-01"), end_date=date.fromisoformat("2025-12-01"))

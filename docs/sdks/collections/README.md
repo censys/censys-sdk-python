@@ -29,7 +29,9 @@ from censys_platform import SDK
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.collections.list(page_token="<next_page_token>", page_size=1, collection_statuses=[
@@ -73,12 +75,15 @@ Create a new [collection](https://docs.censys.com/docs/platform-collections).<br
 
 <!-- UsageSnippet language="python" operationID="v3-collections-crud-create" method="post" path="/v3/collections" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.collections.create(crud_create_input_body={
@@ -121,12 +126,15 @@ Delete a collection.<br><br>This endpoint does not cost credits to execute.
 
 <!-- UsageSnippet language="python" operationID="v3-collections-crud-delete" method="delete" path="/v3/collections/{collection_uid}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.collections.delete(collection_uid="11111111-2222-3333-4444-555555555555")
@@ -165,12 +173,15 @@ Retrieve information about a collection. Retrieved information includes its name
 
 <!-- UsageSnippet language="python" operationID="v3-collections-crud-get" method="get" path="/v3/collections/{collection_uid}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.collections.get(collection_uid="11111111-2222-3333-4444-555555555555")
@@ -209,12 +220,15 @@ Update a collection's name, description, query, and/or privacy.<br><br>This endp
 
 <!-- UsageSnippet language="python" operationID="v3-collections-crud-update" method="put" path="/v3/collections/{collection_uid}" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.collections.update(collection_uid="11111111-2222-3333-4444-555555555555", crud_update_input_body={
@@ -258,13 +272,16 @@ Retrieve the event history for a collection. This includes the addition or remov
 
 <!-- UsageSnippet language="python" operationID="v3-collections-list-events" method="get" path="/v3/collections/{collection_uid}/events" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 from censys_platform.utils import parse_datetime
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.collections.list_events(request={
@@ -308,12 +325,15 @@ Aggregate results for a Platform search query that targets a collection's assets
 
 <!-- UsageSnippet language="python" operationID="v3-collections-search-aggregate" method="post" path="/v3/collections/{collection_uid}/search/aggregate" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.collections.aggregate(collection_uid="11111111-2222-3333-4444-555555555555", search_aggregate_input_body={
@@ -357,12 +377,15 @@ Run a search query across a collection's assets. Reference the [documentation on
 
 <!-- UsageSnippet language="python" operationID="v3-collections-search-query" method="post" path="/v3/collections/{collection_uid}/search/query" -->
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.collections.search(collection_uid="<id>", search_query_input_body={

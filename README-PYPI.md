@@ -121,12 +121,15 @@ Generally, the SDK will work well with most IDEs out of the box. However, when u
 
 ```python
 # Synchronous Example
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="<id>",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.global_data.search(search_query_input_body={
@@ -148,13 +151,16 @@ The same SDK client can also be used to make asynchronous requests by importing 
 ```python
 # Asynchronous Example
 import asyncio
+import censys_platform
 from censys_platform import SDK
 
 async def main():
 
     async with SDK(
         organization_id="<id>",
-        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+        security=censys_platform.Security(
+            personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+        ),
     ) as sdk:
 
         res = await sdk.global_data.search_async(search_query_input_body={
@@ -304,12 +310,15 @@ The following global parameter is available.
 ### Example
 
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     organization_id="11111111-2222-3333-4444-555555555555",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.get_organization_details(organization_id="11111111-2222-3333-4444-555555555555", include_modules=False, include_member_counts=False)
@@ -327,12 +336,15 @@ Some of the endpoints in this SDK support retries. If you use the SDK without an
 
 To change the default retry strategy for a single API call, simply provide a `RetryConfig` object to the call:
 ```python
+import censys_platform
 from censys_platform import SDK
 from censys_platform.utils import BackoffStrategy, RetryConfig
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.get_organization_details(organization_id="11111111-2222-3333-4444-555555555555", include_modules=False, include_member_counts=False,
@@ -345,13 +357,16 @@ with SDK(
 
 If you'd like to override the default retry strategy for all operations that support retries, you can use the `retry_config` optional parameter when initializing the SDK:
 ```python
+import censys_platform
 from censys_platform import SDK
 from censys_platform.utils import BackoffStrategy, RetryConfig
 
 
 with SDK(
     retry_config=RetryConfig("backoff", BackoffStrategy(1, 50, 1.1, 100), False),
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.get_organization_details(organization_id="11111111-2222-3333-4444-555555555555", include_modules=False, include_member_counts=False)
@@ -383,7 +398,9 @@ from censys_platform import SDK, models
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
     res = None
     try:
@@ -438,12 +455,15 @@ with SDK(
 
 The default server can be overridden globally by passing a URL to the `server_url: str` optional parameter when initializing the SDK client instance. For example:
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
     server_url="https://api.platform.censys.io",
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.get_organization_details(organization_id="11111111-2222-3333-4444-555555555555", include_modules=False, include_member_counts=False)
@@ -554,19 +574,23 @@ An SDK can also be generated against httpx2 directly, so it depends on the fork 
 
 ### Per-Client Security Schemes
 
-This SDK supports the following security scheme globally:
+This SDK supports the following security schemes globally:
 
-| Name                    | Type | Scheme      |
-| ----------------------- | ---- | ----------- |
-| `personal_access_token` | http | HTTP Bearer |
+| Name                    | Type   | Scheme       |
+| ----------------------- | ------ | ------------ |
+| `personal_access_token` | http   | HTTP Bearer  |
+| `service_account`       | oauth2 | OAuth2 token |
 
-To authenticate with the API the `personal_access_token` parameter must be set when initializing the SDK client instance. For example:
+You can set the security parameters through the `security` optional parameter when initializing the SDK client instance. The selected scheme will be used by default to authenticate with the API for all operations that support it. For example:
 ```python
+import censys_platform
 from censys_platform import SDK
 
 
 with SDK(
-    personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    security=censys_platform.Security(
+        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+    ),
 ) as sdk:
 
     res = sdk.account_management.get_organization_details(organization_id="11111111-2222-3333-4444-555555555555", include_modules=False, include_member_counts=False)
@@ -585,12 +609,15 @@ The `SDK` class implements the context manager protocol and registers a finalize
 [context-manager]: https://docs.python.org/3/reference/datamodel.html#context-managers
 
 ```python
+import censys_platform
 from censys_platform import SDK
 def main():
 
     with SDK(
         organization_id="<id>",
-        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+        security=censys_platform.Security(
+            personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+        ),
     ) as sdk:
         # Rest of application here...
         pass
@@ -601,7 +628,9 @@ async def amain():
 
     async with SDK(
         organization_id="<id>",
-        personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+        security=censys_platform.Security(
+            personal_access_token="<YOUR_BEARER_TOKEN_HERE>",
+        ),
     ) as sdk:
         # Rest of application here...
         pass

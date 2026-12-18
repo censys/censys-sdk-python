@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 5ca2c9b7-aea6-4a23-a631-998fcc6c18a8
 management:
-  docChecksum: edc6065b750bb0ba0cf1a6666d3a489a
-  docVersion: 1.0.170
-  speakeasyVersion: 1.814.2
-  generationVersion: 2.970.2
-  releaseVersion: 0.16.14
-  configChecksum: 4f96fc2a115ce859f4be5aabac00cc97
+  docChecksum: 6e89a5777590e50434a164fd4f9349a6
+  docVersion: 1.0.171
+  speakeasyVersion: 1.814.6
+  generationVersion: 2.973.6
+  releaseVersion: 0.17.0
+  configChecksum: 479cc9218dde89ac30d324016293d334
   repoURL: https://github.com/censys/censys-sdk-python.git
   installationURL: https://github.com/censys/censys-sdk-python.git
   published: true
 persistentEdits:
-  generation_id: 16bfd8d1-17e9-4bfa-8a16-c288d9d4cb83
-  pristine_commit_hash: f3e994b4fab65ef160b3e7de63daa7c0050f9e4c
-  pristine_tree_hash: 170fc7b79fdcd89bf544ebd6c4573df00fe2045c
+  generation_id: 08574f83-810d-40e6-8059-3d8bb40d3ddf
+  pristine_commit_hash: b42236597760eb5f71796a4103bcdbd11ed23743
+  pristine_tree_hash: bc0df1345eb015ebdf944087a4f9716fe470bf80
 features:
   python:
     acceptHeaders: 3.0.0
@@ -28,13 +28,13 @@ features:
     flattening: 3.1.1
     globalSecurity: 3.0.8
     globalSecurityCallbacks: 1.0.0
-    globalSecurityFlattening: 1.0.0
     globalServerURLs: 3.2.1
     globals: 3.0.0
     ignores: 3.0.1
     methodArguments: 1.1.1
     nameOverrides: 3.0.3
     nullables: 1.0.2
+    oauth2ClientCredentials: 2.1.6
     responseFormat: 1.1.0
     retries: 3.1.2
     sdkHooks: 1.3.0
@@ -50,8 +50,8 @@ trackedFiles:
     pristine_git_object: 8d79f0abb72526f1fb34a4c03e5bba612c6ba2ae
   USAGE.md:
     id: 3aed33ce6e6f
-    last_write_checksum: sha1:6402b39ab6d760930ef2916d4eb73c8d6afea420
-    pristine_git_object: 4b24becf054bd5bb2ed2d1b0c54afaf9caef200f
+    last_write_checksum: sha1:ec200adbe11aaa0ac6a0250c4c0d68824d85292b
+    pristine_git_object: b36f9c3bc8979929fd99195c218329f20bfeea3a
   docs/models/activemq.md:
     id: de45f7081011
     last_write_checksum: sha1:202fb2e27deeac3b528a34596d42fdca188b11b0
@@ -2080,6 +2080,10 @@ trackedFiles:
     id: 8f32f578ced9
     last_write_checksum: sha1:6a4bbbaa315043066c27fcc60c6d1bceb014f8e8
     pristine_git_object: 52a632fbaeef076e868a3fa3ce377fdf9ee94934
+  docs/models/packageurl.md:
+    id: 772cc8ba38b3
+    last_write_checksum: sha1:dfdb114257c85011fb00b2dbd9c2af89fcbd742b
+    pristine_git_object: 15922c55d3e978f37c9fe86287cc1c093979fd1f
   docs/models/paginationinfo.md:
     id: 3d2b61cbbf88
     last_write_checksum: sha1:b59004c0cd15d70a065dd5c6213d4699c5c3a73c
@@ -2832,6 +2836,10 @@ trackedFiles:
     id: 522073074d52
     last_write_checksum: sha1:3a95b6d5064951d813c43f3435faa4d83cdcd026
     pristine_git_object: b5957e5515ecb7ddd46d5dfdc96458fbe3a2f7a8
+  docs/models/schemeserviceaccount.md:
+    id: 6392817b02a2
+    last_write_checksum: sha1:ca03db2439dc35b3c6097e0ddf1148e5aa38b41e
+    pristine_git_object: b7dae2e2f66659e7fb7ab9a551046d8611a10e5a
   docs/models/scope.md:
     id: c7d8338540ba
     last_write_checksum: sha1:2e8fa84b5c9e47994b507ee3087d92fe42dc48ad
@@ -2898,8 +2906,8 @@ trackedFiles:
     pristine_git_object: 752d2764e46e113c4ec96c2b03d8b6150d881bc4
   docs/models/security.md:
     id: 452e4d4eb67a
-    last_write_checksum: sha1:dbd4c701cae6f07fbc4f400a2a0945f8981853bc
-    pristine_git_object: be23760f8dcc66c0c807e44688fb3eba9ce63e4a
+    last_write_checksum: sha1:8593b3b2f1ba7552e91c327d8a63565ac2a87c1f
+    pristine_git_object: b13c2ec0c31569c19e5f44275692c6dcc5dfef74
   docs/models/securitycapabilities.md:
     id: 56950dcf7ee4
     last_write_checksum: sha1:34aa30146e7efb356b07b6f6eb0f469b425a22f7
@@ -2926,8 +2934,8 @@ trackedFiles:
     pristine_git_object: 61ab9835916f66983134f42416d3c9c860c00420
   docs/models/service.md:
     id: d38041323049
-    last_write_checksum: sha1:007dd1bb240d706d5fe66eedaffe140fd5ee655b
-    pristine_git_object: b2d0d8b3ea8cf9ed51c0c0db94681dfd36e33ace
+    last_write_checksum: sha1:f710cba92ac51d88965a77de3bc2b75351ece490
+    pristine_git_object: da3b44d32f0974e529f2d978ef2576dbc0fd4d9c
   docs/models/serviceid.md:
     id: 78670c733096
     last_write_checksum: sha1:4388c75f08f99206fc758d5d47396f1a13fd37e1
@@ -3052,6 +3060,14 @@ trackedFiles:
     id: 357a63138746
     last_write_checksum: sha1:fd987b34db9e6c310cb92ac6a5b6b63dee2d1af2
     pristine_git_object: 4a682e9e44f5f59574f72179bd7f3947e32ad316
+  docs/models/softwareattribute.md:
+    id: c7fa8d5a3464
+    last_write_checksum: sha1:be7318ffa241bd294783a472db13d4f0d8354ed5
+    pristine_git_object: 3cf47dcca509b998e089c19ef7d28bca7eaf97f4
+  docs/models/softwareattributesource.md:
+    id: aad8d7b43b02
+    last_write_checksum: sha1:9f2a7b99b05c7a651d8c57dd959aefb22f2df263
+    pristine_git_object: c9d9975b3a5ac02bd7bffc6426b25561a0bab9af
   docs/models/source.md:
     id: 6541ef7b41e7
     last_write_checksum: sha1:a1dfad203b8cefddef04d2e365cc465cc8759fb2
@@ -4402,8 +4418,8 @@ trackedFiles:
     pristine_git_object: fc9e57154c542f53a26595429dff4f4792ead900
   docs/models/webproperty.md:
     id: 4803b436b2cb
-    last_write_checksum: sha1:24ade7313dcaa431c8f2019e7e61fd6f95e6afa7
-    pristine_git_object: 60a6bc69d38d6589e5d2a9e0d10ac3d1c127c52c
+    last_write_checksum: sha1:bfc17eefb50dbfd6eed0a11db4678d8d8a58bddf
+    pristine_git_object: 78cf60683d22441d70d763c29cd3b3d373a5d7b5
   docs/models/webpropertyasset.md:
     id: 41cd8d84cf7e
     last_write_checksum: sha1:5cccfe244d87e54f8c3bf3da8cac966d24728aa1
@@ -4474,28 +4490,28 @@ trackedFiles:
     pristine_git_object: 924281f1d76d2c334d0d8c8329b518fef8f41798
   docs/sdks/accountmanagement/README.md:
     id: 5ecc19ffd434
-    last_write_checksum: sha1:fedb499daef3ef0236a5189dbbbd78036f0f4551
-    pristine_git_object: 312c932605db71382f8e72adc89ecc796bd96fba
+    last_write_checksum: sha1:2727bc501e6e89877e7a52e9993b4303ee56d58b
+    pristine_git_object: bc9ba519e16ad54afdb029b28f1dad2966295760
   docs/sdks/adversaryinvestigation/README.md:
     id: 2dce02963bd0
-    last_write_checksum: sha1:605aca684bd0b3b36499cdac66ea864d0c74aa50
-    pristine_git_object: 438646cdc061a0df0709bf2372ab801fb911c7b7
+    last_write_checksum: sha1:294133bd49a9669dae16f373e9e25b219157b38b
+    pristine_git_object: fc8534fa6deb34c042cbc7096244efc9939674b0
   docs/sdks/collections/README.md:
     id: 7985e64efccf
-    last_write_checksum: sha1:84c652da1fa7c2b8fbc6d608dcbcdb26b4038ced
-    pristine_git_object: 5674f0668f4ce59045346127c9c1c6f50886988d
+    last_write_checksum: sha1:ad1ea52ce1a29d7aa856881fca5e9b3764dfe4c0
+    pristine_git_object: af649ba594a57e81a200f9be3c5ab05c57426881
   docs/sdks/globaldata/README.md:
     id: 0c68886632e6
-    last_write_checksum: sha1:156e4c7ce7d0e61c1b29cf9f1dfd81f723c47cb2
-    pristine_git_object: a057f547a1289e506318d0b78bfd6e294d272a6a
+    last_write_checksum: sha1:bcea51494c51f4c8463705d19e26fbcb3c9a8fce
+    pristine_git_object: f75ade403663f75826681a6fc40ff0b92cd06471
   docs/sdks/tagsandcomments/README.md:
     id: 092d693513d0
-    last_write_checksum: sha1:02b34d2c1415c0b84548e697596ab45a4a036e49
-    pristine_git_object: 28ee9a0817344495c70347d5e1a5e7f478dd6592
+    last_write_checksum: sha1:58efd1f9f48cf8ac19f9451dd3ca6a8f16fe665a
+    pristine_git_object: 6589f6580b8382295cab9371a51ae85f224b4909
   docs/sdks/threathunting/README.md:
     id: 9d697938ee45
-    last_write_checksum: sha1:3ee99ff89071917f5f0e7c875b631305631e7512
-    pristine_git_object: 3fc49d5a0f86a4417329036bad01fec819e2577f
+    last_write_checksum: sha1:7c961aa73a632eba424cb6348c062c71fda817f4
+    pristine_git_object: 2bab3175e20622276ee3ec5d90a832ee77d7214e
   poetry.toml:
     id: a81ade82122a
     last_write_checksum: sha1:2242305e29dc6921bdf5b200aea5d4bf67830230
@@ -4510,8 +4526,8 @@ trackedFiles:
     pristine_git_object: bfd8691be4b4b5ee9f2c4baf849970d807ade207
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:e0815ea92229015be54a4432aba92570bb1da807
-    pristine_git_object: 249268feab1c576547aa502363308c38ce2279ea
+    last_write_checksum: sha1:f7d1fd274dfdef1a296131a0e8720139f6064b4d
+    pristine_git_object: c465289ef2f8713740cf65f189c842aab01a482d
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:10d6ae008b24c68e99d7e8ba9c2e747070685ead
@@ -4526,48 +4542,56 @@ trackedFiles:
     pristine_git_object: d028dd22db25a8dfa0f8c44641ceed256e9d9e46
   src/censys_platform/_hooks/__init__.py:
     id: 571a90265aa1
-    last_write_checksum: sha1:45a380490e968d8d95994dd97554ac60eeb6ae60
-    pristine_git_object: e763be4b171bbcf9c16caeaf381f8c92ce8d8e6e
+    last_write_checksum: sha1:9de90297d36827630455b03c90413a0b773545c0
+    pristine_git_object: 0a19202aefa6403d83ded08b310acf18121e58dd
+  src/censys_platform/_hooks/clientcredentials.py:
+    id: 181481c36c06
+    last_write_checksum: sha1:e55e7a0c980ea41e3ab4dc0c957e1022b376b40c
+    pristine_git_object: d6928485bc72663fb9fffa4b489b445a51e50e1b
+  src/censys_platform/_hooks/oauth2scopes.py:
+    id: d7eef49b0ab1
+    last_write_checksum: sha1:4ad833b66bc100be3e9294825807c06dc0542338
+    pristine_git_object: 6c88aa98d9f2ea82ac24adc426b2c0fb419954ff
   src/censys_platform/_hooks/sdkhooks.py:
     id: 4d3cff4852d0
-    last_write_checksum: sha1:412992f3cd72b2a9c514aff61d5e9118abb1fd47
-    pristine_git_object: c22230a1d97d0d73845b170acb07f93598183b80
+    last_write_checksum: sha1:cc35ca3a322381c21839ca17a036e30997bf427c
+    pristine_git_object: ad6adea8b154410a18c6d12d9f1dc2b4c2434f4f
   src/censys_platform/_hooks/types.py:
     id: 67b60f9cc26b
     last_write_checksum: sha1:33c7de8632fe363fc0ef39033d604f13c3057836
     pristine_git_object: ec32aa84954b1a51f33327002cacd727eb9ab81e
   src/censys_platform/_version.py:
     id: d2dc39704c23
-    last_write_checksum: sha1:57569912b3e4275a30e6a27a37d2a97ec5c534c5
-    pristine_git_object: d8dd5b7da0a85f4d06084c9402108e7262cd0354
+    last_write_checksum: sha1:b3006bd7181ddc3dee3c6e340ae2e6931e7bd835
+    pristine_git_object: 039499526060191251b2e71cfa2a631d041c26f2
   src/censys_platform/account_management.py:
     id: 09993862b047
-    last_write_checksum: sha1:ffa901e36d87e9d190cefe08c68850912e9274d4
-    pristine_git_object: 60c797048840b8e2ea31db122c39f2ab4a6a7ded
+    last_write_checksum: sha1:56937ea3e58383eb61d66f7b43bd419808dc427f
+    pristine_git_object: dad6c48d877e385f54d43c4a16bb9bab1441451a
   src/censys_platform/adversary_investigation.py:
     id: "549148265347"
-    last_write_checksum: sha1:8f70b85043f752458849a3a9ff3a7e549ff5f2fe
-    pristine_git_object: 081a8b42da022ce863d5225ed669f363f0682f55
+    last_write_checksum: sha1:44f00864d92b7cccd42f0ce2089d774d70a0d626
+    pristine_git_object: 1fb81bd5a1511b6755d9d81b7c4d8c796f7eb347
   src/censys_platform/basesdk.py:
     id: a49fe6a31a15
     last_write_checksum: sha1:bf7333c1bb73f6a5cfa8d5bfcb3544e52bdfb531
     pristine_git_object: 04d02d991fd90eb1c43e317e343d26fb395d2241
   src/censys_platform/collections.py:
     id: e6d640c28668
-    last_write_checksum: sha1:9bab5534f34d6ae9f7f0e910c601a34ef784d05c
-    pristine_git_object: eae22bbfe02a1e1e4642118027f89ea02ff27674
+    last_write_checksum: sha1:6507eb412a772e12695803579b147fa5e56b997f
+    pristine_git_object: 83666af30aadd438c011c3ea0f029c035c87387a
   src/censys_platform/global_data.py:
     id: 0eedbf9a2038
-    last_write_checksum: sha1:6f0094288aa568eb94e95abe17cb264fc5c1c1ca
-    pristine_git_object: 7e8185fff79ed46214d461f37da5e33507361728
+    last_write_checksum: sha1:c8b9b71e24694f7ec908048486c298a71b2c258a
+    pristine_git_object: e35fa86f9b08646fe8ccc5f153dad2982d0960a5
   src/censys_platform/httpclient.py:
     id: 9378a19c2de6
     last_write_checksum: sha1:5e55338d6ee9f01ab648cad4380201a8a3da7dd7
     pristine_git_object: 89560b566073785535643e694c112bedbd3db13d
   src/censys_platform/models/__init__.py:
     id: 4c65ae1e4fed
-    last_write_checksum: sha1:a5a3b5703037234da595fe3c85571b9eef547f05
-    pristine_git_object: a0ec63ce6e220363be354fcbe200bb61a9b86492
+    last_write_checksum: sha1:cf5e91dbe2c117e01ebbfefe0f703198ca61faa8
+    pristine_git_object: 92aa03511465e59db02153df7c89f2eb4fe95dfc
   src/censys_platform/models/activemq.py:
     id: c852b87bc559
     last_write_checksum: sha1:2f5a5d430bcd61a0a23fa093852a2a08e8a3b5a7
@@ -6416,6 +6440,10 @@ trackedFiles:
     id: dad32f8db7a1
     last_write_checksum: sha1:ad423a62917f3c3d702029d59a3bc949cbaa37af
     pristine_git_object: 44f93c4943c7d9b9ecfbec86cea67db04332ea48
+  src/censys_platform/models/packageurl.py:
+    id: 0e4b8ace83a8
+    last_write_checksum: sha1:0451f858c5c3fafb1d292487c79c2d75a58b51cb
+    pristine_git_object: da607c1f5580b90a054f9a702f821cf04515e4b9
   src/censys_platform/models/paginationinfo.py:
     id: bf87766bfa32
     last_write_checksum: sha1:2b7c3629db81aca48b3bcfd357d92e61d20a7fa8
@@ -7072,6 +7100,10 @@ trackedFiles:
     id: afc94c649367
     last_write_checksum: sha1:e4c481c356416d55972082984927d2659c66eb1f
     pristine_git_object: 0ae1f548690ef5431c466c339ea8fd1403f31841
+  src/censys_platform/models/schemeserviceaccount.py:
+    id: 52ebe0443105
+    last_write_checksum: sha1:39a5ad331f742fe9816ad1bb449674505919b081
+    pristine_git_object: 5c7821aebe2798247e807d77b001e13eba6d7fcc
   src/censys_platform/models/scpi.py:
     id: e94f89a38bf0
     last_write_checksum: sha1:fd662715c084d6b66fe97cb4675e389ab987cc94
@@ -7134,8 +7166,8 @@ trackedFiles:
     pristine_git_object: 273b89f4bed528e40f341f65c14248a9aad7faba
   src/censys_platform/models/security.py:
     id: 1c2f490e8a6f
-    last_write_checksum: sha1:d0c176089a634b75a0714f58f41aadce9d0c25c6
-    pristine_git_object: fa15a201f35888635c95860a2cedbbe5cfda1af0
+    last_write_checksum: sha1:0c9c936c6f3c4e93ac201d642c47646a7f8e8646
+    pristine_git_object: afb887e58869ebb17dd0c830b6d77174b588d683
   src/censys_platform/models/securitycapabilities.py:
     id: 95d88d342315
     last_write_checksum: sha1:bad0247fffb3c76d554b396853dbd20a1b33e21b
@@ -7158,8 +7190,8 @@ trackedFiles:
     pristine_git_object: 6647d1f75d56d600e21ee306eb7b481200761234
   src/censys_platform/models/service.py:
     id: 25dc1044897b
-    last_write_checksum: sha1:3bf04e740523afbe95dc80a2cba99dd5b5d1f532
-    pristine_git_object: a35f5efe8d481997c2d029b7ca7d550d55e9e553
+    last_write_checksum: sha1:0e59d81424cb8d224b4f9b7cb75e92ca3b0ed611
+    pristine_git_object: 98af6ca37f0d76f8801ee45a98365ca4efeb9fd8
   src/censys_platform/models/serviceid.py:
     id: 52a5b098ac72
     last_write_checksum: sha1:51d3adc34bf10514526181f4dd544ce2281393a0
@@ -7268,6 +7300,10 @@ trackedFiles:
     id: cf9146b4a20d
     last_write_checksum: sha1:db006eed85f7daca66b192ab483df576477a72ba
     pristine_git_object: c17a1c8484f36594ba6b07d22c23dc6993ca3d9b
+  src/censys_platform/models/softwareattribute.py:
+    id: 7b273107300f
+    last_write_checksum: sha1:7487912604c97feea74d6ee18fc237e41bbf03ff
+    pristine_git_object: 39eb6d60d3dd2eede1af47d7d6e27d80d0747943
   src/censys_platform/models/sourceusagebreakdown.py:
     id: 135e8c6797e6
     last_write_checksum: sha1:fec95f3de604a0b201dfe6447e7cc74b42f3cd3c
@@ -7930,8 +7966,8 @@ trackedFiles:
     pristine_git_object: 5db6f2685675b0a68a3f3a71321fcc26c4bf2ece
   src/censys_platform/models/webproperty.py:
     id: 5f9ffc5693b1
-    last_write_checksum: sha1:19afae95839ce8fde2641256800a9d0a4b47630d
-    pristine_git_object: 6881291421ae5fa730646d567625c506a03d02d1
+    last_write_checksum: sha1:9ff78b6a3e00c4ba04a9b94189254d9a0cc016cb
+    pristine_git_object: c3afa957429f2943d5583ffb60f25313256f3f15
   src/censys_platform/models/webpropertyasset.py:
     id: 394f87dd6c6c
     last_write_checksum: sha1:ed22af90d1bb3caddbc37afebef9b72ec737a25d
@@ -8006,20 +8042,20 @@ trackedFiles:
     pristine_git_object: 3e38f1a929f7d6b1d6de74604aa87e3d8f010544
   src/censys_platform/sdk.py:
     id: c6a66f4e541a
-    last_write_checksum: sha1:d655bda48fc364f8589b7368a48ad93fcb69e0e1
-    pristine_git_object: e78bcad7f03bef6d796577c7a10e82de414ac497
+    last_write_checksum: sha1:959a5eb179e3dea7e8bca48ed5a1878a5b8e5d11
+    pristine_git_object: 9f57d6c94eba3022ddcdebe17be01ee3360f2b13
   src/censys_platform/sdkconfiguration.py:
     id: 9a5457e0928e
     last_write_checksum: sha1:2478ec7f6faa820e9e434f1db369feecd22c8f5d
     pristine_git_object: 5db48844a430af6402eb7ffaba0d9fcd30cf0724
   src/censys_platform/tags_and_comments.py:
     id: e32563b3c7a7
-    last_write_checksum: sha1:19010da6b8bf933f9a166e347e5cc610bdb0ac3b
-    pristine_git_object: fb9a85c6d453a05db5cd43fa0e9853928676300f
+    last_write_checksum: sha1:071a957cdeb92be530ca729c66b82a7cfba26aea
+    pristine_git_object: 93e83c1a148d89f93e1b6d1d99d3e3af4401727d
   src/censys_platform/threat_hunting.py:
     id: 970de984d111
-    last_write_checksum: sha1:da44dbe6883b844d0527b23f7f39ebd2facae7d2
-    pristine_git_object: 0625217730d6925bbf278ceb5c9a2c0afdac286b
+    last_write_checksum: sha1:713eee9ab0a0a43a74e9d0cd0f8cabd2575b31be
+    pristine_git_object: 5d467460ad2a514da0dd140d055086865711aa3c
   src/censys_platform/types/__init__.py:
     id: 40a6abbc737a
     last_write_checksum: sha1:166eb50af851c4200ed67fe47c64b1d58b99ed72
