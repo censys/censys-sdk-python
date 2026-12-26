@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 5ca2c9b7-aea6-4a23-a631-998fcc6c18a8
 management:
-  docChecksum: 6e89a5777590e50434a164fd4f9349a6
-  docVersion: 1.0.171
-  speakeasyVersion: 1.814.6
-  generationVersion: 2.973.6
-  releaseVersion: 0.17.0
-  configChecksum: 479cc9218dde89ac30d324016293d334
+  docChecksum: 9976838a7e137f756bd4cf4549b9b486
+  docVersion: 1.0.172
+  speakeasyVersion: 1.814.8
+  generationVersion: 2.973.9
+  releaseVersion: 0.17.1
+  configChecksum: f6d76b9840f660d8cdeed2ead2364eb2
   repoURL: https://github.com/censys/censys-sdk-python.git
   installationURL: https://github.com/censys/censys-sdk-python.git
   published: true
 persistentEdits:
-  generation_id: 08574f83-810d-40e6-8059-3d8bb40d3ddf
-  pristine_commit_hash: b42236597760eb5f71796a4103bcdbd11ed23743
-  pristine_tree_hash: bc0df1345eb015ebdf944087a4f9716fe470bf80
+  generation_id: afff48ca-4575-4272-b447-f165dbf814e2
+  pristine_commit_hash: 9dee7bce229566282559319e712b2d503f23126f
+  pristine_tree_hash: 53e3fad8f394c3cf09aa302f1da9eff9ef552e77
 features:
   python:
     acceptHeaders: 3.0.0
@@ -4526,8 +4526,8 @@ trackedFiles:
     pristine_git_object: bfd8691be4b4b5ee9f2c4baf849970d807ade207
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:f7d1fd274dfdef1a296131a0e8720139f6064b4d
-    pristine_git_object: c465289ef2f8713740cf65f189c842aab01a482d
+    last_write_checksum: sha1:519ece6ff1c17d858263745648266415b5a3d140
+    pristine_git_object: 3f5d9b55d6bd4cadf28ae53b0ff0cbcd2d31c452
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:10d6ae008b24c68e99d7e8ba9c2e747070685ead
@@ -4562,8 +4562,8 @@ trackedFiles:
     pristine_git_object: ec32aa84954b1a51f33327002cacd727eb9ab81e
   src/censys_platform/_version.py:
     id: d2dc39704c23
-    last_write_checksum: sha1:b3006bd7181ddc3dee3c6e340ae2e6931e7bd835
-    pristine_git_object: 039499526060191251b2e71cfa2a631d041c26f2
+    last_write_checksum: sha1:67f51b24bf79c23c0cf734f129cb1d43e261b018
+    pristine_git_object: 3d2c448904011f06f36c8c82b69db4877c3a924e
   src/censys_platform/account_management.py:
     id: 09993862b047
     last_write_checksum: sha1:56937ea3e58383eb61d66f7b43bd419808dc427f
